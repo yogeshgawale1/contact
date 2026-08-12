@@ -2454,8 +2454,11 @@ CODES.forEach(function (c) {
   ccSel.appendChild(o);
 });
 ccSel.value = params.get('cc') || '82';
-if (params.get('co')) document.getElementById('hdr').textContent = 'Share your details with ' + params.get('co');
-if (params.get('ev')) document.getElementById('eventFld').value = params.get('ev');
+// Baked-in defaults so the printed QR link stays short (no query string needed).
+// A query string still wins, so the same page works for a different event.
+var DEF_CO = 'Lamko Co., Ltd.', DEF_EV = 'IMID 2026';
+document.getElementById('hdr').textContent = 'Share your details with ' + (params.get('co') || DEF_CO);
+document.getElementById('eventFld').value = params.get('ev') || DEF_EV;
 
 var choose = document.getElementById('choose'), form = document.getElementById('form'),
     done = document.getElementById('done'), errBox = document.getElementById('err'),
